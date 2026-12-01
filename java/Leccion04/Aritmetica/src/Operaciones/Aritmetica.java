@@ -13,8 +13,8 @@ public class Aritmetica {
     }
     // Estamos viendo lo que se llama sobrecarga de constructores...//
     public Aritmetica(int a, int b){// Constructor 2...//
-        this.a = a;
-        this.b = b;
+        this.a = a;// Clase 7.1 Uso de la palabra this(mas operador . asi se diferencia de variable y se almacena en el heap...//
+        this.b = b;// Clase 7.1 Uso de la palabra thi " " "     """""...//
         System.out.println("Se esta ejecutando el constructor N°2");
     }
             

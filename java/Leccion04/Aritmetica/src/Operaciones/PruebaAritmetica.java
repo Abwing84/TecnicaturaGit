@@ -36,12 +36,46 @@ public class PruebaAritmetica {// Esta en PascalCase...//
         //aritmetica1 = null; el recolector de residuo lo hace automaticamente el compilador
         //System.gc();// Gargbage colector, se utiliza para limpiar residuos del programa
         // es muy pesado y es innecesario...//
+        Persona persona = new Persona("Abel", "Astudillo");// 7.1 creo un objeto persona de tipo string...//
+        System.out.println("persona = " + persona);
+        System.out.println("Persona nombre: "+persona.nombre);
+        System.out.println("Persona apellido: "+persona.apellido);
     }     
-// 6.2 Alcance de variables    
+// 6.2 Alcance de variables
+// 7.1 Modularidad creamos un nuevo metodo    
     public static void miMetodo(){// otro metodo // MODULARIDAD...//
-        //a = 10;// da error 
+        //a = 10;//una variable esta limitada... da error ...//
         System.out.println("Aqui hay otro metodo");
     }
 } 
 
-
+// Clase 7.1 Uso de la palabra this Parte 1 y crear una clase a continuación de otra...//
+// No puede ser de tipo publica, solo una puede ser publica...
+// El tipo de modificador de acceso se lo conoce como default o package, y no nunca se va a
+// mostrar y no es necesario escribirlo, solo al omitirlo cualquier moficador es asi como se 
+// lo va a conocer...//
+// La nueva clase que creamos...//
+class Persona{
+    String nombre;
+    String apellido;
+    
+    Persona(String nombre, String apellido){// Constructor...//
+        // HAY UN CONSTRUCTOR VACIO QUE ES EL ENCARGADO DE RESERVAR ESPACIO DE MEMORIA...//
+        super();// Llamada al constructor de la clase Padre object, este es el constructor v...//
+        Imprimir imprimir = new Imprimir();// 7.5 Uso de la palabra this Parte 3..//
+        this.nombre = nombre;
+        this.apellido = apellido;
+        System.out.println("Objeto persona usando this: "+this);//7.4  Uso de la palabra this Parte 2...//
+    }
+}
+//7.4  Uso de la palabra this Parte 2...//
+class Imprimir{
+    public Imprimir(){
+        super(); // El constructor de la clase padre, para reservar memoria...//
+    }
+    
+    public void imprimir (Persona persona){
+        System.out.println("Persona desde la clase imprimir: "+persona);
+        System.out.println("Impresion del objeto actual (this): "+this);
+    }
+}
